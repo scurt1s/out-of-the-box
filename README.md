@@ -9,11 +9,22 @@ hands the walk to Ableton Live. Built for the Music Hackspace London hackathon, 
 
 ## About this demo
 
-- This repo holds only the built static demo site. The source code is private.
-- The demo replays saved data: recorded API answers and real Stable Audio 3 renders from one session. Nothing
-  is computed live, so actions that need the real app (importing your own history, rendering new audio,
-  sending to Live) are not available here.
-- Add `?demo` to the URL to tick the demo sample in step 03, so the saved walk plays straight away.
+**In short: Out of the Box is a working app, and it was shown running live at the hackathon. This site is a
+replay of that demo with no server behind it, so the code is not public.** It plays back the real results the app
+produced on the day; nothing new is generated here.
+
+- **What it contains.** Only the data from the hackathon demo: one Last.fm listening profile, the box built from
+  it, the routes out of it, and the walk towards the rap scene rendered from one sample, with the real Stable
+  Audio 3 output and the Spotify playlist the app made for that route.
+- **Why the app is not online.** The working app maps any listening history, finds new routes and renders fresh
+  audio on every run. That relies on machine learning models (Stable Audio 3 and a local language model) which
+  need dedicated GPU hosting to serve publicly. Rather than host it as it stands, I am developing the app further
+  first.
+- **Source code.** The source is private while the app is in active development. This repository holds only the
+  built static demo site.
+- **What works here.** Every step of the demo flow, using saved answers. Anything that needs the live app
+  (importing your own history, rendering other routes or samples, sending to Ableton Live) is not available, and
+  the demo takes you to the saved walk instead.
 
 ## Credits and licence
 

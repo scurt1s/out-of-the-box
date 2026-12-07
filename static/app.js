@@ -492,7 +492,13 @@ $('#recBtn').onclick = async () => {
 };
 $('#goCrate').onclick = async e => {
   S.setupOpen = false;   // the new walk takes the column again
-  const r = currentRoute(); if (!r) return toast('Pick a way out first (02).');
+  let r = currentRoute(); if (!r) return toast('Pick a way out first (02).');
+  // the online demo (static, see scripts/static_demo/shim.js) has one saved walk: take the judge to it
+  const saved = DEMO && S.health?.demo_route;
+  if (saved && r.id !== saved && S.routes.some(x => x.id === saved)) {
+    toast(`The online demo has one saved walk: ${S.health.demo_route_title || 'A step out: rap'}. Taking you there.`, true);
+    await selectRoute(saved); r = currentRoute();
+  }
   const samples = S.samples.filter(s => s.on).map(s => s.path); if (!samples.length) return toast('Add a sample first.');
   const checked = [...document.querySelectorAll('#m-reshape .checks input:checked')].map(c => c.value);
   const modes = checked.filter(m => m !== 'ladder'), ladder = checked.includes('ladder') ? LADDER : [];
