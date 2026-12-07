@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<title>Out of the Box</title>
+<link rel="preload" href="/static/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/martian-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%230b0b0b%22/%3E%3Crect x=%224%22 y=%224%22 width=%228%22 height=%228%22 fill=%22%23d4ff00%22/%3E%3C/svg%3E">
+</head>
+<body data-moment="box">
+
+<!-- the running order: the four moments of the demo -->
+<nav id="rail" aria-label="Moments">
+  <button data-moment="box"><span>01</span> Your box</button>
+  <button data-moment="out"><span>02</span> A way out</button>
+  <button data-moment="reshape"><span>03</span> Travel</button>
+  <button data-moment="live"><span>04</span> Into Live</button>
+  <button id="moreBtn" class="more" title="Your way out as a playlist, the escape radio, swap and mash: keep learning away from the studio">On the go</button>
+</nav>
+
+<main id="poster">
+  <canvas id="map" aria-label="Diagram of your box and the ways out of it"></canvas>
+  <div id="tip" role="tooltip"></div>
+  <div id="mapZone" aria-hidden="true"></div>
+
+  <header id="top">
+    <div class="wordmark">Out of<br>the box</div>
+    <div class="sysline">
+      <label class="who"><span class="micro">Map</span><select id="profileSelect" title="Whose map"></select></label>
+      <div class="micro" id="stuckLine"></div>
+    </div>
+  </header>
+
+  <section id="head" aria-live="polite">
+    <h1 id="headline">Where are you stuck?</h1>
+    <div class="barrow"><div id="engine" class="engine" hidden></div><div id="databar" class="databar" hidden></div></div>
+    <div id="artistsLine" class="artistsline"></div>
+  </section>
+
+  <div id="stamp" class="stamp" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <!-- 01 YOUR BOX -->
+  <section class="moment" id="m-box">
+    <div id="mappedBar" class="row" hidden><span class="micro" id="mappedFrom"></span><button class="link" id="placeAgain">Start again</button></div>
+    <div id="placeForm" class="form">
+      <label for="lastfm">Last.fm username</label>
+      <div class="row"><input id="lastfm" placeholder="your username" autocomplete="off"><button id="goLastfm" class="go">Map me</button></div>
+      <ol id="syncLog" class="synclog" hidden></ol>
+      <label for="seedInput">Artists you'd be filed with</label>
+      <div class="row"><input id="seedInput" placeholder="start typing an artist" autocomplete="off"><button id="goSeeds" class="go">Map me</button></div>
+      <div id="seedSuggest" class="suggest"></div>
+      <div id="seedChips" class="chips"></div>
+      <label for="textIn">Or your own words</label>
+      <div class="row"><input id="textIn" placeholder="cold, mechanical, ritual, distorted"><button id="goText" class="go">Map me</button></div>
+      <label for="histFiles">Or your listening history (Spotify JSON, Apple Music CSV)</label>
+      <div class="row"><input type="file" id="histFiles" multiple accept=".json,.csv"><button id="goHist" class="go">Map me</button></div>
+    </div>
+    <div id="youOut"></div>
+  </section>
+
+  <!-- 02 A WAY OUT -->
+  <section class="moment" id="m-out">
+    <div id="routeList" class="lineup"></div>
+    <div class="row compass"><input id="placeIn" placeholder="or a place as a compass: cold cathedral, distant choir"><button id="goPlace" class="go">Route</button></div>
+  </section>
+
+  <!-- 03 TRAVEL: walk from your home stage to the route's stage, your sample along the way -->
+  <section class="moment" id="m-reshape">
+    <div id="travelBills" class="bills"></div>
+    <div id="crateOut"></div>
+    <button id="setupBtn" class="setupbtn">&#9656; Change sample or render again</button>
+    <div class="samplebar">
+      <div id="sampleList" class="samples"></div>
+      <div class="row">
+        <label class="filebtn">Add a sample<input type="file" id="sampleFiles" multiple accept="audio/*,video/*"></label>
+        <button id="recBtn" class="ghost" title="Record a sound where you are">Record</button>
+      </div>
+    </div>
+    <datalist id="roleList"><option value="drum loop"><option value="percussion loop"><option value="bass line">
+      <option value="synth melody"><option value="pad"><option value="texture"><option value="drone"><option value="guitar riff"></datalist>
+    <div class="row renderrow">
+      <button id="goCrate" class="primary">Render the walk</button>
+      <details class="moreways"><summary>More ways</summary>
+        <div class="checks">
+          <label><input type="checkbox" value="ladder" checked> Blend (4 distances)</label>
+          <label><input type="checkbox" value="revoice"> Re-voiced</label>
+          <label><input type="checkbox" value="reimagine"> Reimagined</label>
+          <label><input type="checkbox" value="palette"> Palette (pad, pluck)</label>
+        </div>
+      </details>
+    </div>
+    <details class="moreways briefbox"><summary>The brief</summary><div id="briefOut" class="brief"></div></details>
+  </section>
+
+  <!-- 04 INTO LIVE -->
+  <section class="moment" id="m-live">
+    <ol class="steps">
+      <li>Drop <b>Out of the Box</b> on an empty audio track and press <b>Get walk</b>: your sample appears as the <b>Home</b> clip, and the four stations load into the device.</li>
+      <li>Launch <b>Home</b>, turn <b>Blend</b> and pick a <b>Step</b>: the stations mix in, in time.</li>
+    </ol>
+    <div id="liveOut" class="latest"></div>
+  </section>
+
+  <footer id="credits">
+    <span class="micro">Map</span><b data-part="map">QM C4DM WASABI</b>
+    <span class="micro">Sound</span><b data-part="sound">Stable Audio 3</b>
+    <span class="micro">Into</span><b data-part="live">Ableton Live</b>
+    <span class="micro status" id="status">loading the map</span>
+    <span class="barcode" aria-hidden="true"></span>
+    <span class="micro">Artist data CC BY-NC-SA 4.0</span>
+  </footer>
+</main>
+
+<!-- the extras: not part of the demo story -->
+<aside id="extras" aria-label="On the go">
+  <nav id="tabs">
+    <button data-tab="listen" class="on">Playlist</button>
+    <button data-tab="radio">Radio</button>
+    <button data-tab="swap">Swap</button>
+    <button data-tab="mash">Mash</button>
+  </nav>
+  <div class="tab on" id="tab-listen">
+    <p class="lede">Take the way out you picked with you: the stage's own acts, then its scene on QM's map. The more you hear, the more you can borrow.</p>
+    <div id="spotifyRow" class="row spotify" hidden></div>
+    <div id="listenOut"></div>
+  </div>
+  <div class="tab" id="tab-radio">
+    <p class="lede">A week of listening, a little further out each day.</p>
+    <div class="row"><input id="radioPlace" placeholder="optional: head towards a place"><button id="goRadio" class="go">Tune in</button></div>
+    <div id="radioOut"></div>
+  </div>
+  <div class="tab" id="tab-mash">
+    <p class="lede">Two genres, one layer per dimension. Your loop keeps the groove; your sample takes the other genre's texture.</p>
+    <div class="row"><input id="mashA" placeholder="genre A"><span class="x">×</span><input id="mashB" placeholder="genre B"><button id="goMash" class="go">Mash</button></div>
+    <div id="mashOut"></div>
+  </div>
+  <div class="tab" id="tab-swap">
+    <p class="lede">Map someone else, then see where you meet.</p>
+    <div class="row"><input id="swapLastfm" placeholder="their Last.fm username"><button id="goSwapLastfm" class="go">Swap</button></div>
+    <div class="row"><input id="swapSeeds" placeholder="or their artists, comma separated"><button id="goSwapSeeds" class="go">Swap</button></div>
+    <div class="row"><select id="swapWith"></select><button id="goSwapExisting" class="go">Swap</button></div>
+    <div id="swapOut"></div>
+  </div>
+</aside>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

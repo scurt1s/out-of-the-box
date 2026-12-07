@@ -1,0 +1,7 @@
+Required Notice: Copyright (c) 2026 Scott Curtis (https://github.com/scurt1s/out-of-the-box)
+
+The code is licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE): free for personal, research,
+educational and other noncommercial use. For commercial use, ask the author for a licence.
+
+The QM C4DM WASABI artist-similarity data this project uses (fetched by scripts/fetch_data.sh) and the files
+derived from it in data/ are licensed CC BY-NC-SA 4.0 (George Fazekas, C4DM, Queen Mary University of London).
